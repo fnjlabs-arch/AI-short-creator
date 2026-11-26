@@ -4,6 +4,9 @@ from moviepy.video.io.VideoFileClip import VideoFileClip
 from pydub import AudioSegment
 import stable_whisper
 import shutil
+
+# Repo root (this script lives there), so the pipeline works from any cwd.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 def extract_audio(video_path, audio_path):
     video_clip = VideoFileClip(video_path)
     audio_clip = video_clip.audio
@@ -20,7 +23,7 @@ def run_stable_ts(audio_path, subtitle_path):
     subprocess.run(['stable-ts', audio_path, '-o', subtitle_path])
 
 def main():
-    input_folder = 'output'
+    input_folder = os.path.join(BASE_DIR, 'output')
 
     # Ensure the input folder exists
     if not os.path.exists(input_folder):
@@ -36,7 +39,7 @@ def main():
         if video_file.endswith('.mp4') and video_file.startswith('best_video_'):
             video_path = os.path.join(input_folder, video_file)
             audio_path = os.path.join(caption_folder, 'audio.mp3')
-            subtitle_path = os.path.join('D:\AI-video-maker\Final work', 'subtitles.srt')
+            subtitle_path = os.path.join(caption_folder, 'subtitles.srt')
 
             # Extract audio from the video
             extract_audio(video_path, audio_path)
@@ -47,11 +50,9 @@ def main():
             # Run stable-ts command
             run_stable_ts(audio_path, subtitle_path)
 
-            # Move subtitles to the caption/public folder
-            shutil.move(subtitle_path, os.path.join(caption_folder, 'subtitles.srt'))
 
             # Run npm run build command
-            os.chdir("D:\AI-video-maker\Final work\caption")
+            os.chdir(os.path.join(BASE_DIR, 'caption'))
             os.system("npm run build")
 
             print(f"Processed video: {video_file}")

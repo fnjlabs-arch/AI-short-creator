@@ -1,53 +1,65 @@
+# Clipster ✨
 
-# AI-short-creator ✨
+> Powered by SadSha
 
-Edit:
-I just want to say that I have started working on this project to Improve it so I would really appreciate if someone could help me with this project and if can't give time then atleast sponsor it (to talk to me you can DM me in discord username: shr33shc
+Clipster is an AI-powered tool that turns long videos into short clips. It works best for videos with multiple speakers and topics, such as interviews and documentaries. Clipster finds the most engaging parts of the video, adds captions and transitions, and makes the clips ready for social media.
 
-AI-short-creator is an AI-powered tool that turns long videos into short clips. It works best for videos with multiple speakers and topics, such as interviews and documentaries. Clipster finds the most engaging parts of the video, adds captions and transitions, and makes the clips ready for social media.
-<div align='center'>
-  <img src="https://th.bing.com/th/id/OIG.DXZZsyt9aBRpjM2P6F5U?pid=ImgGn" alt="drawing" style="width:400px;"/>
-</div>
+Based on [shreesha345/AI-short-creator](https://github.com/shreesha345/AI-short-creator) (MIT, © 2023 Shreesha aithal), rebranded as **Clipster**. Original LICENSE and attribution kept intact.
 
-# Result
-https://private-user-images.githubusercontent.com/71629361/287322097-13fffb50-11e3-4c10-b52c-92897bd253ee.mp4?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTEiLCJleHAiOjE3MDE0NDc3MjIsIm5iZiI6MTcwMTQ0NzQyMiwicGF0aCI6Ii83MTYyOTM2MS8yODczMjIwOTctMTNmZmZiNTAtMTFlMy00YzEwLWI1MmMtOTI4OTdiZDI1M2VlLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFJV05KWUFYNENTVkVINTNBJTJGMjAyMzEyMDElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjMxMjAxVDE2MTcwMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTM1MmNlMzgwNGNjZjk1NGU5ZWIwZTdhNzUyZmRkOGY4YWFiNTU1ZTk1NmQ3MWY2YTYyMjViM2U1YThkNzVmM2YmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.Y2FbJwnW-rzLkssM9MB9b4JVLHrFlo11N2OoLf73MFM
+## How it works
+
+1. `video_downloader.py` — downloads a YouTube video and extracts its subtitles with stable-ts.
+2. `transcript_analysis.py` — asks OpenAI (gpt-3.5-turbo-16k) to pick the most viral 30–58 second sections and writes `main_part.json`.
+3. `video_cutter.py` — cuts those sections out of the long video into `Clips/`.
+4. `face.py` — face-tracks each clip and re-crops it to vertical 9:16 in `output/` as `best_video_*.mp4`.
+5. `last_edit.py` — sets the caption video length in the Remotion project.
+6. `process.py` — extracts audio, generates word-level subtitles and renders the captioned clip with Remotion (`caption/`).
+
+Run the whole pipeline with:
+
+```bash
+python main.py
+```
 
 ## Installation
 
-Step 1:
-
-install the packages for remotion to work.
-```bash
-  cd caption
-  npm install
-```
-step 2:
-second step install packages for python.
-```bash
-  cd ..
-  pip install -r requirements.txt
-```
-Step 3:
-
-is to rename the .env copy to .env and paste your openAI credential.
+Step 1: install the packages for Remotion to work.
 
 ```bash
-  OPENAI_API_KEY='Your openAI key'
+cd caption
+npm install
 ```
 
-step 4:
+Step 2: install the Python packages.
 
-run the script
 ```bash
-  python main.py
+cd ..
+pip install -r requirements.txt
 ```
 
-    
+Step 3: copy `.env.example` to `.env` and paste your OpenAI credential.
+
+```bash
+OPENAI_API_KEY=<redacted>
+```
+
+Step 4: run the script.
+
+```bash
+python main.py
+```
+
+Notes:
+
+- All paths are relative to the repo root — the old hard-coded `D:\AI-video-maker\...` Windows paths are gone.
+- `requirements.txt` lists only the packages the scripts import. The author's original full `pip freeze` is kept in `requirements-legacy.txt`.
+- `transcript_analysis.py` uses the legacy `openai==0.28` API (`ChatCompletion.create`, gpt-3.5-turbo-16k). That pin is intentional — migrating to openai 1.x is a Remixer job (see the clean report).
+- The scripts assume `python` is on your PATH (they shell out to `python <step>.py`).
+
 ## Contributing
 
 Contributions are always welcome!
 
-See `contributing.md` for ways to get started.
+See `CONTRIBUTING_GUIDE.md` for ways to get started.
 
 Please adhere to this project's `code of conduct`.
-

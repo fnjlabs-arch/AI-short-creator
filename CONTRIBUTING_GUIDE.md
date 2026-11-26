@@ -23,13 +23,13 @@ If you're new to contributing to open source projects, check out our [guide for 
 
 ## Reporting Bugs
 
-Before submitting a bug report, please ensure that you have checked the [existing issues](https://github.com/shreesha345/Clipster/issues) to see if the issue has already been reported.
+Before submitting a bug report, please ensure that you have checked the [existing issues](https://github.com/fnjlabs-arch/AI-short-creator/issues) to see if the issue has already been reported.
 
 If not, please use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md) to provide necessary details about the issue.
 
 ## Suggesting Enhancements
 
-We welcome your ideas for improving Clipster. Before submitting an enhancement suggestion, please check the [existing issues](https://github.com/shreesha345/Clipster/issues) to avoid duplication.
+We welcome your ideas for improving Clipster. Before submitting an enhancement suggestion, please check the [existing issues](https://github.com/fnjlabs-arch/AI-short-creator/issues) to avoid duplication.
 
 If your suggestion is new, please use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md) to provide details about your proposed enhancement.
 

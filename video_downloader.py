@@ -5,7 +5,7 @@ import subprocess
 import shutil
 
 
-def download_video_with_audio(url, output_path='D:\\AI-video-maker\\final work\\raw_video'):
+def download_video_with_audio(url, output_path='raw_video'):
     try:
         # Create a YouTube object
         yt = YouTube(url)
@@ -51,17 +51,13 @@ def extract_audio_from_video(video_path, output_path):
         print(f"Error: {e}")
         return None
 
-def extract_subtitles(input_audio, output_path='D:\\AI-video-maker\\final work\\raw_video'):
+def extract_subtitles(input_audio, output_path='raw_video'):
     try:
-        # Run the command to extract subtitles
+        # Run stable-ts, writing subtitles straight into the raw_video folder
         subtitle_path = os.path.join(output_path, 'subtitles.srt')
-        command = f"stable-ts raw_video/audio.mp3 -o subtitles.srt --segment_level True --word_level False"
+        command = f"stable-ts {input_audio} -o {subtitle_path} --segment_level True --word_level False"
         subprocess.run(command, shell=True)
-        print("Subtitle extraction completed!")
-        source_path = 'D:\\AI-video-maker\\final work\\subtitles.srt'
-        destination_path = 'D:\\AI-video-maker\\Final work\\raw_video'
-        shutil.move(source_path, destination_path)
-        print("file moved")
+        print("Subtitle extraction completed! Saved as: " + subtitle_path)
 
     except Exception as e:
         print(f"Error: {e}")

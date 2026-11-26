@@ -3,7 +3,8 @@ import os
 import cv2
 
 # Define the file name and extension as a string variable
-file_name = "D:\\AI-video-maker\\Final work\\caption\\src\\Root.tsx"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+file_name = os.path.join(BASE_DIR, "caption", "src", "Root.tsx")
 
 # Open the file in the output directory with the given file name and extension in read mode
 with open(file_name, "r") as f:
@@ -11,7 +12,7 @@ with open(file_name, "r") as f:
     text = f.read()
 
 # Create a video object using cv2.VideoCapture and the video file name
-video = cv2.VideoCapture("D:\\AI-video-maker\\Final work\\output\\best_video_2.mp4")
+video = cv2.VideoCapture(os.path.join(BASE_DIR, "output", "best_video_2.mp4"))
 
 # Get the frame rate or frames per second of the video
 frame_rate = video.get(cv2.CAP_PROP_FPS)
